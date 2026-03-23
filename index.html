@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso JavaScript 1</title>
+</head>
+<body>
+    <button onclick="acceso ()">Pregunta Edad</button>
+    <button onclick="suma ()">Suma</button>
+    <button onclick="login ()">Login</button>
+    <button onclick="calculaDoble ()">Doble</button>
+    <button onclick="diceAlineacion ()">Alineacion</button>
+    <button onclick="sumaHasta ()">Suma n primeros numeros</button>
+
+    <script>
+        /*********************************************************/
+        /*acceso(): alert y prompt, let, if,                    */
+        /********************************************************/
+
+        function acceso () {
+            let edad=prompt ("Dime tu edad");
+            if (edad<18) {
+                alert ("No puedes entrar");
+            }
+            else {
+                alert ("Bienvenid@ a mi pagina");
+            }
+        }
+        /*******************************************************/
+        /* suma(): vemos el operador + y la funcion parseInt,
+        Number(Number funciona como parseInt)                 */
+        /******************************************************/
+
+        function suma () {
+            let x = prompt ("Dime la x");
+            let y = prompt ("Dime la y");
+            let suma = parseInt(x)+Number(y);
+            prompt("La suma es " + suma);
+        }
+
+        /***********************************************************/
+        /* Login (): operador de relacion == y op. Logico && (and) */ 
+        /**********************************************************/ 
+
+        function login () {
+            let usuario =prompt ("Introduce usuario");
+            let password= prompt ("Introduce contraseña");
+            if (usuario=="admin" && password=="1234") {
+                alert("Puede acceder a la pagina")
+            }
+            else {
+                alert ("Acceso denegado. Credenciales no válidas")
+            }
+
+        }
+
+        /**************************************************************/ 
+        /* doble (): funcion con argumento y devolucion de valores    */ 
+        /**************************************************************/ 
+
+        function doble (n) {
+            return 2*n
+        }
+        function calculaDoble () {
+            let num=prompt ("Dime un numero");
+            alert ("El doble de " + num + " es " + doble(num));
+        }
+
+        /***************************************************************/
+        /* diceAlineacion (): Arrays                                   */ 
+        /**************************************************************/ 
+
+        function diceAlineacion () {
+            let alineacion = ['Benzema', "Bale", "Marcelo", 'Sergio.R'];
+            let posicion = prompt("Dime una posicion");
+            alert ("En la posicion "+ " juega " + alineacion[posicion]);
+        }
+
+        /***************************************************************/ 
+        /* sumaHasta (): Bucle for                                     */ 
+        /**************************************************************/ 
+
+        function sumaHasta () {
+            let num=prompt ("Hasta que numero quieres sumar");
+            let suma=0
+            for (let i=0; i<=num; i++) {
+                suma = suma+i ;
+            }
+            alert ("la suma de los " + num + " primeros numeros es " + suma)
+        }
+    </script>
+</body>
+</html>
